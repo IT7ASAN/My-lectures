@@ -1,0 +1,6 @@
+{
+  "name": "منصة تعليمي",
+  "description": "منصة تعليمية متكاملة للمراحل الدراسية والمواد والمحاضرات وبنك الأسئلة والاختبارات التفاعلية مع لوحة تحكم أدمن كاملة",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

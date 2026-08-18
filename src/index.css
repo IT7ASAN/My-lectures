@@ -1,0 +1,415 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS - Light (Day) & Dark Modes
+   Olive + Off-White / Slate Dark palette
+   ============================================================ */
+
+:root {
+  /* Olive / Off-White Day Palette */
+  --bg-base:        #f5f3ee;   /* milky off-white */
+  --bg-card:        #ffffff;
+  --bg-surface:     #ede8dc;
+  --bg-muted:       #e4dfd4;
+
+  --text-primary:   #1c2010;
+  --text-secondary: #4a5240;
+  --text-muted:     #7a8268;
+
+  --olive-1:        #6d28d9;   /* deep purple */
+  --olive-2:        #7c3aed;   /* mid purple  */
+  --olive-3:        #a78bfa;   /* light purple */
+  --olive-4:        #d8b4fe;   /* pale purple */
+  --olive-glow:     rgba(124, 58, 237, 0.18);
+
+  --border:         #d8c9fb;
+  --border-olive:   rgba(124, 58, 237, 0.35);
+
+  --shadow-card:    0 2px 20px rgba(74, 94, 42, 0.10);
+  --shadow-glow:    0 4px 32px rgba(107, 124, 64, 0.18);
+}
+
+.dark {
+  --bg-base:        #140f1f;
+  --bg-card:        #1c1629;
+  --bg-surface:     #241c36;
+  --bg-muted:       #2e2442;
+
+  --text-primary:   #f0eaff;
+  --text-secondary: #c3b6e0;
+  --text-muted:     #8578a8;
+
+  --olive-1:        #a78bfa;
+  --olive-2:        #c4b5fd;
+  --olive-3:        #ddd6fe;
+  --olive-4:        #f3e8ff;
+  --olive-glow:     rgba(167, 139, 250, 0.18);
+
+  --border:         #3d2e5c;
+  --border-olive:   rgba(196, 181, 253, 0.3);
+
+  --shadow-card:    0 2px 20px rgba(0, 0, 0, 0.45);
+  --shadow-glow:    0 4px 32px rgba(167, 139, 250, 0.15);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Tajawal', 'Segoe UI', sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  transition: background-color 0.35s ease, color 0.35s ease;
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--olive-2); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--olive-1); }
+
+/* ============================================================
+   ANIMATION KEYFRAMES
+   ============================================================ */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--olive-glow); }
+  50%       { box-shadow: 0 0 0 8px transparent; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-4px); }
+}
+
+@keyframes tabPopIn {
+  0%   { opacity: 0; transform: translateY(16px) scale(0.9); }
+  60%  { opacity: 1; transform: translateY(-2px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes blob {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50%       { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+}
+
+/* ============================================================
+   UTILITY ANIMATION CLASSES
+   ============================================================ */
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.55s cubic-bezier(.22,.68,0,1.2) both;
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown 0.4s ease both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s cubic-bezier(.22,.68,0,1.2) both;
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.45s ease both;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-blob {
+  animation: blob 8s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+.animate-bounce-soft {
+  animation: bounce-soft 2s ease-in-out infinite;
+}
+
+/* Stagger delays */
+.delay-100 { animation-delay: 0.10s; }
+.delay-150 { animation-delay: 0.15s; }
+.delay-200 { animation-delay: 0.20s; }
+.delay-300 { animation-delay: 0.30s; }
+.delay-400 { animation-delay: 0.40s; }
+.delay-500 { animation-delay: 0.50s; }
+
+/* ============================================================
+   SHIMMER LOADING SKELETON
+   ============================================================ */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-muted) 25%,
+    var(--bg-surface) 50%,
+    var(--bg-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 12px;
+}
+
+/* ============================================================
+   CARD / SURFACE HELPERS
+   ============================================================ */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-glow);
+  border-color: var(--border-olive);
+  transform: translateY(-2px);
+}
+
+.card-surface {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+/* ============================================================
+   OLIVE GRADIENT BACKGROUNDS
+   ============================================================ */
+.olive-gradient {
+  background: linear-gradient(135deg, var(--olive-1) 0%, var(--olive-2) 60%, var(--olive-3) 100%);
+}
+
+.olive-gradient-text {
+  background: linear-gradient(135deg, var(--olive-1), var(--olive-3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   MOBILE BOTTOM TAB BAR
+   ============================================================ */
+.mobile-tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--bg-card);
+  border-top: 1.5px solid var(--border-olive);
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.10);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: stretch;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+@media (min-width: 768px) {
+  .mobile-tab-bar {
+    display: none !important;
+  }
+}
+
+.mobile-tab-bar .tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px 6px;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s;
+  color: var(--text-muted);
+  gap: 3px;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+.mobile-tab-bar .tab-item.active {
+  color: var(--olive-1);
+}
+
+.dark .mobile-tab-bar .tab-item.active {
+  color: var(--olive-3);
+}
+
+.mobile-tab-bar .tab-item .tab-indicator {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: var(--olive-2);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.mobile-tab-bar .tab-item.active .tab-indicator {
+  opacity: 1;
+}
+
+.mobile-tab-bar .tab-item .tab-icon-wrap {
+  width: 38px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.mobile-tab-bar .tab-item.active .tab-icon-wrap {
+  background: var(--olive-glow);
+  transform: scale(1.1);
+}
+
+.mobile-tab-bar .tab-item .tab-label {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* ============================================================
+   THEME TOGGLE BUTTON
+   ============================================================ */
+.theme-toggle {
+  width: 44px;
+  height: 24px;
+  border-radius: 100px;
+  background: var(--bg-muted);
+  border: 1.5px solid var(--border-olive);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s;
+  flex-shrink: 0;
+}
+
+.dark .theme-toggle {
+  background: var(--bg-surface);
+}
+
+.theme-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--olive-2);
+  transition: transform 0.3s cubic-bezier(.22,.68,0,1.2), background 0.3s;
+}
+
+.dark .theme-toggle::after {
+  transform: translateX(-20px);
+  background: var(--olive-3);
+}
+
+/* ============================================================
+   MAIN CONTENT BOTTOM PADDING FOR MOBILE TAB BAR
+   ============================================================ */
+@media (max-width: 767px) {
+  .mobile-content-pad {
+    padding-bottom: 80px;
+  }
+}
+
+/* ============================================================
+   HERO BLOBS
+   ============================================================ */
+.hero-blob {
+  position: absolute;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  filter: blur(48px);
+  opacity: 0.18;
+  animation: blob 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ============================================================
+   PDF VIEWER OVERRIDE
+   ============================================================ */
+.pdf-container {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-olive);
+  background: var(--bg-surface);
+}
+
+/* ============================================================
+   FOCUS VISIBLE
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--olive-2);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ============================================================
+   TRANSITIONS ON THEME SWITCH
+   ============================================================ */
+.theme-transition,
+.theme-transition * {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
+}

@@ -1,0 +1,202 @@
+// Prisma schema file for Educational Platform (SQLite)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  name      String
+  email     String   @unique
+  role      String   @default("ADMIN")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Student {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  email     String   @unique
+  password  String
+  name      String
+  phone     String?
+  avatar    String?
+  isActive  Boolean  @default(true)
+  stageId   String?
+  stage     Stage?   @relation(fields: [stageId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  attempts QuizAttempt[]
+}
+
+model Stage {
+  id          String    @id @default(cuid())
+  name        String
+  description String?
+  order       Int       @default(0)
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  subjects Subject[]
+  students Student[]
+}
+
+model Subject {
+  id          String   @id @default(cuid())
+  stageId     String
+  stage       Stage    @relation(fields: [stageId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  icon        String?
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  lectures  Lecture[]
+  questions Question[]
+  quizzes   Quiz[]
+
+  @@index([stageId])
+}
+
+model Lecture {
+  id          String   @id @default(cuid())
+  subjectId   String
+  subject     Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  contentType String   // TEXT, PDF, VIDEO, LINK
+  content     String?
+  filePath    String?
+  videoUrl    String?
+  externalUrl String?
+  duration    Int?     // minutes
+  order       Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  questions Question[]
+
+  @@index([subjectId])
+}
+
+model Question {
+  id           String          @id @default(cuid())
+  subjectId    String
+  subject      Subject         @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  lectureId    String?
+  lecture      Lecture?        @relation(fields: [lectureId], references: [id], onDelete: SetNull)
+  questionText String
+  explanation  String?
+  difficulty   String          @default("MEDIUM") // EASY, MEDIUM, HARD
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  options       QuestionOption[]
+  quizQuestions QuizQuestion[]
+
+  @@index([subjectId])
+  @@index([lectureId])
+}
+
+model QuestionOption {
+  id         String   @id @default(cuid())
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  optionText String
+  isCorrect  Boolean  @default(false)
+  order      Int      @default(0)
+
+  quizAnswers QuizAnswer[]
+
+  @@index([questionId])
+}
+
+model Quiz {
+  id              String   @id @default(cuid())
+  subjectId       String
+  subject         Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  title           String
+  description     String?
+  durationMinutes Int      @default(30)
+  totalMarks      Int      @default(100)
+  passingScore    Int      @default(50) // percentage or score
+  questionsCount  Int      @default(10)
+  isPublished     Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  quizQuestions QuizQuestion[]
+  attempts      QuizAttempt[]
+
+  @@index([subjectId])
+}
+
+model QuizQuestion {
+  id         String   @id @default(cuid())
+  quizId     String
+  quiz       Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  order      Int      @default(0)
+
+  @@unique([quizId, questionId])
+  @@index([quizId])
+  @@index([questionId])
+}
+
+model QuizAttempt {
+  id             String    @id @default(cuid())
+  quizId         String
+  quiz           Quiz      @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  studentId      String
+  student        Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  score          Float     @default(0)
+  totalQuestions Int       @default(0)
+  correctAnswers Int       @default(0)
+  wrongAnswers   Int       @default(0)
+  unanswered     Int       @default(0)
+  isPassed       Boolean   @default(false)
+  status         String    @default("IN_PROGRESS") // IN_PROGRESS, COMPLETED, TIMED_OUT
+  startedAt      DateTime  @default(now())
+  completedAt    DateTime?
+
+  answers QuizAnswer[]
+
+  @@index([quizId])
+  @@index([studentId])
+}
+
+model QuizAnswer {
+  id               String       @id @default(cuid())
+  attemptId        String
+  attempt          QuizAttempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  questionId       String
+  selectedOptionId String?
+  selectedOption   QuestionOption? @relation(fields: [selectedOptionId], references: [id], onDelete: SetNull)
+  isCorrect        Boolean      @default(false)
+
+  @@unique([attemptId, questionId])
+  @@index([attemptId])
+}
+
+model FileMetadata {
+  id           String   @id @default(cuid())
+  filename     String
+  originalName String
+  path         String
+  size         Int
+  mimeType     String
+  createdAt    DateTime @default(now())
+}
